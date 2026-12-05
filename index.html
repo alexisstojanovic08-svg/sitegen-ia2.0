@@ -816,6 +816,180 @@ function renderAuth(session) {
 
     a.append(b);
 
+    /* =========================================
+   GESTION DES PROJETS
+========================================= */
+
+async function loadProjects() {
+
+  const list = $('projectsList');
+
+  if (!currentSession) {
+    list.innerHTML = '<p class="note">Connectez-vous pour retrouver vos sites.</p>';
+    return;
+  }
+
+  list.textContent = 'Chargement de vos sites...';
+
+  const { data, error } = await sb
+    .from('projects')
+    .select('id,name,created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = 'Impossible de charger vos sites.';
+    console.error(error);
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    list.textContent = 'Aucun site enregistré pour le moment.';
+    return;
+  }
+
+  data.forEach(project => {
+
+    const item = document.createElement('div');
+    item.className = 'project-item';
+
+    const load = document.createElement('button');
+    load.className = 'project-load';
+    load.textContent = project.name;
+    load.title = 'Ouvrir ' + project.name;
+
+    load.onclick = () => openProject(project.id);
+
+    const del = document.createElement('button');
+    del.className = 'project-delete';
+    del.textContent = '×';
+    del.title = 'Supprimer ce site';
+
+    del.onclick = () => deleteProject(project.id);
+
+    item.append(load, del);
+    list.append(item);
+
+  });
+}
+
+
+async function saveProject() {
+
+  if (!currentSession) {
+    $('status').textContent =
+      'Connectez-vous pour enregistrer vos sites.';
+    openAuth('login');
+    return;
+  }
+
+  if (!currentHTML) {
+    $('status').textContent =
+      'Générez d’abord un site avant de l’enregistrer.';
+    return;
+  }
+
+  const btn = $('saveProject');
+  btn.disabled = true;
+  btn.textContent = 'Enregistrement...';
+
+  try {
+
+    const name =
+      $('business').value.trim() || 'Mon site';
+
+    const { error } = await sb
+      .from('projects')
+      .insert({
+        user_id: currentSession.user.id,
+        name: name,
+        html: currentHTML
+      });
+
+    if (error) throw error;
+
+    $('status').textContent =
+      'Votre site a été enregistré dans votre compte !';
+
+    await loadProjects();
+
+  } catch (error) {
+
+    console.error(error);
+
+    $('status').textContent =
+      'Erreur lors de l’enregistrement : ' + error.message;
+
+  } finally {
+
+    btn.disabled = false;
+    btn.textContent = 'Enregistrer';
+
+  }
+}
+
+
+async function openProject(id) {
+
+  try {
+
+    const { data, error } = await sb
+      .from('projects')
+      .select('id,name,html')
+      .eq('id', id)
+      .single();
+
+    if (error) throw error;
+
+    $('business').value = data.name;
+
+    show(data.html);
+
+    $('status').textContent =
+      'Site « ' + data.name + ' » chargé avec succès.';
+
+  } catch (error) {
+
+    console.error(error);
+
+    $('status').textContent =
+      'Impossible d’ouvrir ce site.';
+
+  }
+}
+
+
+async function deleteProject(id) {
+
+  if (!confirm('Voulez-vous vraiment supprimer ce site ?')) {
+    return;
+  }
+
+  const { error } = await sb
+    .from('projects')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+
+    console.error(error);
+    $('status').textContent =
+      'Impossible de supprimer ce site.';
+
+    return;
+  }
+
+  $('status').textContent = 'Site supprimé.';
+  await loadProjects();
+
+}
+
+
+/* Bouton Enregistrer */
+
+$('saveProject').onclick = saveProject;
+
   }
 
 }

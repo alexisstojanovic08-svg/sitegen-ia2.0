@@ -816,6 +816,17 @@ function renderAuth(session) {
 
     a.append(b);
 
+      }
+
+  if (session) {
+    loadProjects();
+  } else {
+    $('projectsList').innerHTML =
+      '<p class="note">Connectez-vous pour retrouver vos sites.</p>';
+  }
+
+}
+
     /* =========================================
    GESTION DES PROJETS
 ========================================= */

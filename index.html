@@ -777,11 +777,11 @@ async function submitAuth() {
 }
 
  
+
 function renderAuth(session) {
 
   currentSession = session;
 
-  // Nettoyer l'aperçu quand l'utilisateur est déconnecté
   if (!session) {
     currentHTML = "";
 
@@ -817,7 +817,6 @@ function renderAuth(session) {
 
       if (error) {
         alert("Erreur lors de la déconnexion : " + error.message);
-        return;
       }
     };
 
@@ -841,9 +840,6 @@ function renderAuth(session) {
       $('projectsList').innerHTML =
         '<p class="note">Connectez-vous pour retrouver vos sites.</p>';
     }
-  }
-}
-
     /* =========================================
    GESTION DES PROJETS
 ========================================= */

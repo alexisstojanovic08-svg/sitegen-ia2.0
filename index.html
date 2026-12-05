@@ -797,13 +797,30 @@ async function submitAuth() {
     b.className = 'secondary hdr-btn';
     b.textContent = 'Déconnexion';
 
-    b.onclick = async () => {
+   b.onclick = async () => {
   const { error } = await sb.auth.signOut();
 
   if (error) {
     alert("Erreur lors de la déconnexion : " + error.message);
     return;
   }
+
+  // Effacer le site généré
+  currentHTML = "";
+
+  const frame = $('frame');
+  frame.srcdoc = "";
+  frame.style.display = "none";
+  frame.style.maxWidth = "100%";
+  frame.style.margin = "0";
+
+  // Réafficher l'écran d'attente
+  $('placeholder').style.display = "grid";
+  $('previewLabel').textContent = "En attente";
+
+  $('status').textContent =
+    "Déconnecté. Connectez-vous pour créer votre site.";
+};
 
   currentHTML = "";
   $('preview').srcdoc = "";

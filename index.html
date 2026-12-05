@@ -797,14 +797,14 @@ async function submitAuth() {
     b.className = 'secondary hdr-btn';
     b.textContent = 'Déconnexion';
 
-   b.onclick = async () => {
+  b.onclick = async () => {
   const { error } = await sb.auth.signOut();
 
   if (error) {
     alert("Erreur lors de la déconnexion : " + error.message);
     return;
   }
-
+};
   // Effacer le site généré
   currentHTML = "";
 

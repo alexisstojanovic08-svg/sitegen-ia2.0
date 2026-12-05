@@ -776,21 +776,24 @@ async function submitAuth() {
 
 }
 
-  function renderAuth(session) {
+ 
+function renderAuth(session) {
 
   currentSession = session;
-    if (!session) {
-  currentHTML = "";
 
-  $('frame').srcdoc = "";
-  $('frame').style.display = "none";
-  $('frame').style.maxWidth = "100%";
-  $('frame').style.margin = "0";
+  // Nettoyer l'aperçu quand l'utilisateur est déconnecté
+  if (!session) {
+    currentHTML = "";
 
-  $('placeholder').style.display = "grid";
-  $('previewLabel').textContent = "En attente";
-  $('status').textContent = "Connectez-vous pour créer votre site.";
-}
+    $('frame').srcdoc = "";
+    $('frame').style.display = "none";
+    $('frame').style.maxWidth = "100%";
+    $('frame').style.margin = "0";
+
+    $('placeholder').style.display = "grid";
+    $('previewLabel').textContent = "En attente";
+    $('status').textContent = "Connectez-vous pour créer votre site.";
+  }
 
   const a = $('authArea');
   a.innerHTML = '';
@@ -809,38 +812,15 @@ async function submitAuth() {
     b.className = 'secondary hdr-btn';
     b.textContent = 'Déconnexion';
 
-  b.onclick = async () => {
-  const { error } = await sb.auth.signOut();
+    b.onclick = async () => {
+      const { error } = await sb.auth.signOut();
 
-  if (error) {
-    alert("Erreur lors de la déconnexion : " + error.message);
-    return;
-  }
-};
-  // Effacer le site généré
-  currentHTML = "";
+      if (error) {
+        alert("Erreur lors de la déconnexion : " + error.message);
+        return;
+      }
+    };
 
-  const frame = $('frame');
-  frame.srcdoc = "";
-  frame.style.display = "none";
-  frame.style.maxWidth = "100%";
-  frame.style.margin = "0";
-
-  // Réafficher l'écran d'attente
-  $('placeholder').style.display = "grid";
-  $('previewLabel').textContent = "En attente";
-
-  $('status').textContent =
-    "Déconnecté. Connectez-vous pour créer votre site.";
-};
-
-  currentHTML = "";
-  $('preview').srcdoc = "";
-  $('preview').style.display = "none";
-  $('placeholder').style.display = "flex";
-  $('status').textContent = "Connectez-vous pour créer votre site.";
-};
-    
     w.append(sp, b);
     a.append(w);
 

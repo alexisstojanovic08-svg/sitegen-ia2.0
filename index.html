@@ -798,9 +798,20 @@ async function submitAuth() {
     b.textContent = 'Déconnexion';
 
     b.onclick = async () => {
-      await sb.auth.signOut();
-    };
+  const { error } = await sb.auth.signOut();
 
+  if (error) {
+    alert("Erreur lors de la déconnexion : " + error.message);
+    return;
+  }
+
+  currentHTML = "";
+  $('preview').srcdoc = "";
+  $('preview').style.display = "none";
+  $('placeholder').style.display = "flex";
+  $('status').textContent = "Connectez-vous pour créer votre site.";
+};
+    
     w.append(sp, b);
     a.append(w);
 

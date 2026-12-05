@@ -779,6 +779,18 @@ async function submitAuth() {
   function renderAuth(session) {
 
   currentSession = session;
+    if (!session) {
+  currentHTML = "";
+
+  $('frame').srcdoc = "";
+  $('frame').style.display = "none";
+  $('frame').style.maxWidth = "100%";
+  $('frame').style.margin = "0";
+
+  $('placeholder').style.display = "grid";
+  $('previewLabel').textContent = "En attente";
+  $('status').textContent = "Connectez-vous pour créer votre site.";
+}
 
   const a = $('authArea');
   a.innerHTML = '';

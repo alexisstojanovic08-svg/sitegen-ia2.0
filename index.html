@@ -776,12 +776,11 @@ async function submitAuth() {
 
 }
 
-function renderAuth(session) {
+  function renderAuth(session) {
 
- currentSession = session;
+  currentSession = session;
 
   const a = $('authArea');
-
   a.innerHTML = '';
 
   if (session && session.user) {
@@ -808,23 +807,21 @@ function renderAuth(session) {
   } else {
 
     const b = document.createElement('button');
-
     b.className = 'secondary hdr-btn';
     b.textContent = 'Connexion / Créer un compte';
-
     b.onclick = () => openAuth('login');
 
     a.append(b);
-
-      }
-
-  if (session) {
-    loadProjects();
-  } else {
-    $('projectsList').innerHTML =
-      '<p class="note">Connectez-vous pour retrouver vos sites.</p>';
   }
 
+  if (document.getElementById('projectsList')) {
+    if (session) {
+      loadProjects();
+    } else {
+      $('projectsList').innerHTML =
+        '<p class="note">Connectez-vous pour retrouver vos sites.</p>';
+    }
+  }
 }
 
     /* =========================================

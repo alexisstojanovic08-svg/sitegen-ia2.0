@@ -414,6 +414,8 @@ CONSIGNES :
     }
 
     let html = data.html;
+    console.log("HTML reçu :", html);
+console.log("Longueur du HTML :", html.length);
 
     if (typeof html !== 'string' || !html.trim()) {
       throw new Error('L’IA n’a pas retourné de code HTML.');
